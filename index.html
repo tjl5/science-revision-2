@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة الدروس الداخلة في الاختبار الثالث في مادة العلوم – علوم خامس</title>
+<style>
+:root {
+  --bg1: #e0f2fe;
+  --bg2: #fce7f3;
+  --bg3: #fef9c3;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --primary: #7c3aed;
+  --primary2: #2563eb;
+  --accent: #ec4899;
+  --ok: #16a34a;
+  --no: #dc2626;
+  --gold: #f59e0b;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Kufi Arabic", "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%);
+  padding: 16px;
+  line-height: 1.75;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.banner {
+  background: linear-gradient(120deg, #6d28d9, #2563eb, #db2777);
+  color: #fff;
+  border-radius: 22px;
+  padding: 18px 22px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(109, 40, 217, 0.22);
+}
+.banner h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.banner p {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  opacity: 0.95;
+}
+.card {
+  background: var(--card);
+  border: 2px solid #f1f5f9;
+  border-radius: 22px;
+  padding: 22px;
+  margin-top: 14px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+.field {
+  margin-bottom: 14px;
+}
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--primary);
+}
+.field input, .field select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  font: inherit;
+  font-size: 1rem;
+  background: #f8fafc;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.controls {
+  display: flex;
+  gap: 8px;
+}
+.ic-btn {
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.progress {
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 14px;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #10b981, #2563eb, #a855f7);
+  transition: width 0.35s ease;
+}
+.badge {
+  display: inline-block;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.q-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.opt {
+  display: block;
+  width: 100%;
+  text-align: right;
+  font: inherit;
+  font-size: 1rem;
+  padding: 12px 16px;
+  margin: 8px 0;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.2s, background 0.2s;
+}
+.opt:hover {
+  border-color: var(--primary);
+  background: #faf5ff;
+}
+.opt.ok {
+  border-color: var(--ok);
+  background: #dcfce7;
+  color: #14532d;
+  font-weight: 700;
+}
+.opt.no {
+  border-color: var(--no);
+  background: #fee2e2;
+  color: #7f1d1d;
+  font-weight: 700;
+}
+.hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 56px;
+  padding: 12px;
+  border: 2px dashed #8b5cf6;
+  border-radius: 16px;
+  background: #faf5ff;
+  margin-bottom: 12px;
+}
+.pool.drag-over {
+  background: #ede9fe;
+  border-color: #4c1d95;
+}
+.chip {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: grab;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+.chip.selected {
+  outline: 3px solid var(--gold);
+}
+.chip.ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+.slots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.slot {
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 10px 12px;
+  background: #f8fafc;
+}
+.slot.drag-over {
+  border-color: #ec4899;
+  background: #fdf2f8;
+}
+.slot.ok {
+  border-color: var(--ok);
+  background: #f0fdf4;
+}
+.slot.no {
+  border-color: var(--no);
+  background: #fef2f2;
+}
+.slot-label {
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+.dz {
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.correct-note {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--no);
+  font-weight: 700;
+}
+.btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 13px 18px;
+  margin-top: 14px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, #7c3aed, #ec4899);
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-secondary {
+  background: linear-gradient(90deg, #0ea5e9, #2563eb);
+}
+.fb {
+  margin-top: 12px;
+  font-weight: 700;
+}
+.cert {
+  border: 4px dashed #7c3aed;
+  border-radius: 22px;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #fffbeb 0%, #fdf2f8 100%);
+}
+.err-item {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 10px;
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .controls, .btn, .btn-secondary { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <h1>🔬 مراجعة الدروس الداخلة في الاختبار الثالث في مادة العلوم</h1>
+    <p>الصف الخامس الابتدائي – مدرسة شهركان الابتدائية للبنات | إشراف: أ. إنعام الشاخوري</p>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+const BANK = [{"type": "mc", "cat": "النباتات", "q": "ضعي علامة (صح) أو (خطأ): الجذور هي المكان الذي يتم فيه صنع الغذاء في النباتات.", "options": ["خطأ", "صح"], "answer": 0, "exp": "الأوراق هي المكان الرئيسي لصنع الغذاء في النباتات، بينما الجذور تمتص الماء والأملاح وتثبت النبات."}, {"type": "mc", "cat": "النباتات", "q": "ضعي علامة (صح) أو (خطأ): نوع جذور البصل وتدية.", "options": ["خطأ", "صح"], "answer": 0, "exp": "جذور البصل ليفية وليست وتدية."}, {"type": "mc", "cat": "النباتات", "q": "ضعي علامة (صح) أو (خطأ): من نواتج عملية البناء الضوئي السكر والأكسجين.", "options": ["صح", "خطأ"], "answer": 0, "exp": "تنتج عملية البناء الضوئي سكر الجلوكوز والأكسجين."}, {"type": "mc", "cat": "النباتات", "q": "ضعي علامة (صح) أو (خطأ): تحتوي الساق الخشبية على مادة الكلوروفيل.", "options": ["خطأ", "صح"], "answer": 0, "exp": "السيقان اللينة الخضراء تحتوي على الكلوروفيل، أما السيقان الخشبية فهي بنية وصلبة ولا تحتوي على الكلوروفيل."}, {"type": "mc", "cat": "النباتات", "q": "ضعي علامة (صح) أو (خطأ): تعمل القلنسوة على اختراق التربة وتثبيت النبات.", "options": ["صح", "خطأ"], "answer": 0, "exp": "القلنسوة تحمي قمة الجذر وتساعد على اختراق التربة وتثبيت النبات."}, {"type": "mc", "cat": "النباتات", "q": "ضعي علامة (صح) أو (خطأ): جميع الأوراق تغطيها طبقة شمعية.", "options": ["صح", "خطأ"], "answer": 0, "exp": "تغطي الطبقة الشمعية الأوراق لتقليل فقدان الماء."}, {"type": "mc", "cat": "النباتات", "q": "فسري: تحتوي معظم الأشجار على سيقان خشبية.", "options": ["لتمنحها القوة والدعم وتساعدها على النمو والبقاء لفترات طويلة", "لتقوم بعملية البناء الضوئي فقط", "لأنها لا تحتاج إلى نقل الماء", "لتكون مرنة جداً وتنحني بسهولة"], "answer": 0, "exp": "السيقان الخشبية تمنح الأشجار القوة والدعم وتساعدها على النمو والبقاء طويلاً."}, {"type": "drag", "cat": "النباتات", "q": "صنفي وظائف أجزاء الجذر التالية في مكانها الصحيح:", "slots": [["القلنسوة", "اختراق التربة وتثبيت النبات"], ["القشرة", "تخزين الغذاء"]]}, {"type": "mc", "cat": "النباتات", "q": "عللي: تحتوي جذور النباتات الصحراوية على عدد أكبر من الشعيرات الجذرية.", "options": ["للوصول إلى أماكن بعيدة للبحث عن المياه والغذاء وامتصاصها", "لتخزين الضوء", "لمنع سقوط الأوراق", "لزيادة وزن النبات"], "answer": 0, "exp": "تساعد الشعيرات الجذرية الكثيرة على امتصاص أكبر كمية من الماء والغذاء من التربة الجافة."}, {"type": "drag", "cat": "النباتات", "q": "صنفي وظائف أجزاء الساق التالية:", "slots": [["الخشب", "نقل الماء والأملاح من الجذور إلى الأوراق"], ["اللحاء", "نقل الغذاء من الأوراق إلى باقي النبات"], ["الكامبيوم", "إنتاج خلايا جديدة من الخشب واللحاء"]]}, {"type": "mc", "cat": "النباتات", "q": "ما معادلة البناء الضوئي الصحيحة؟", "options": ["ماء + ثاني أكسيد الكربون + ضوء الشمس ← سكر الجلوكوز + أكسجين", "أكسجين + سكر ← ماء + ثاني أكسيد الكربون", "ماء + ملح ← تربة + دبال", "نيتروجين + حرارة ← خشب + لحاء"], "answer": 0, "exp": "في البناء الضوئي يتحد الماء وثاني أكسيد الكربون بوجود ضوء الشمس لإنتاج الجلوكوز والأكسجين."}, {"type": "drag", "cat": "التجوية والتعرية والتربة", "q": "صلي كل مصطلح بتعريفه الصحيح:", "slots": [["التجوية", "عملية تكسر وتفتت الصخور"], ["التعرية", "عملية نقل التربة وفتات الصخور من مكان لآخر"], ["الترسيب", "تراكم الفتات الصخري واستقراره في مكان ما"], ["الدبال", "بقايا الحيوانات والنباتات المتحللة"]]}, {"type": "drag", "cat": "التجوية والتعرية والتربة", "q": "حددي مكونات نطاقات التربة (أ، ب، ج):", "slots": [["النطاق (أ) - التربة السطحية", "الكثير من الدبال وجذور النباتات"], ["النطاق (ب) - التربة تحت السطحية", "قليل من الدبال وكثير من فتات الصخور"], ["النطاق (ج) - المنطقة الصخرية", "الصخور الكبيرة والصلبة"]]}, {"type": "mc", "cat": "التجوية والتعرية والتربة", "q": "من عوامل التعرية (إجابتان تكفي):", "options": ["الرياح والمياه الجارية", "الجاذبية فقط بدون حركة", "الضوء والحرارة", "الزلازل فقط"], "answer": 0, "exp": "من أهم عوامل التعرية: الرياح، المياه، الجاذبية الأرضية، والجليديات."}, {"type": "drag", "cat": "التجوية والتعرية والتربة", "q": "صنفي عوامل التجوية إلى فيزيائية وكيميائية:", "slots": [["التجوية الفيزيائية", "درجة الحرارة / تجمد الماء في الشقوق"], ["التجوية الكيميائية", "الأمطار الحمضية / المياه الجوفية المحملة بمواد كيميائية"]]}, {"type": "mc", "cat": "التجوية والتعرية والتربة", "q": "فسري: تؤثر الأمطار الحمضية على المباني الأثرية.", "options": ["تتفاعل مع الصخور فتؤدي إلى تفتتها وتغير لونها وتلفها", "تجعلها أكثر لمعاناً وصلابة", "تحولها إلى تربة زراعية خصبة", "تمنع عنها الرطوبة"], "answer": 0, "exp": "تتفاعل الأحماض مع معادن الصخور وتسبب تآكلها وتغير تركيبها."}, {"type": "mc", "cat": "التجوية والتعرية والتربة", "q": "كيف تساهم الدولة في التقليل من تعرية الشواطئ والكثبان الرملية؟", "options": ["إنشاء الحواجز وبناء السدود وزراعة النباتات", "قطع الأشجار الساحلية", "إزالة الرمال بالشاحنات", "تجفيف الأنهار"], "answer": 0, "exp": "تساعد الحواجز والسدود والنباتات على تثبيت الرمال وتقليل التعرية."}, {"type": "drag", "cat": "التجوية والتعرية والتربة", "q": "صلي كل مشكلة في المزرعة بالحل الأنسب للمحافظة على التربة:", "slots": [["رياح قوية تطير التربة", "وضع مصدات الرياح"], ["انخفاض إنتاجية المحاصيل", "الدورة الزراعية والأشرطة المتبادلة"], ["أرض شديدة الانحدار", "إنشاء المصاطب والزراعة الكنتورية"]]}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "التغير الذي ترتبط فيه الذرات معاً لينتج مادة جديدة مختلفة في صفاتها عن المادة الأصلية هو:", "options": ["التغير الكيميائي", "التغير الفيزيائي", "الفلزات", "العناصر"], "answer": 0, "exp": "التغير الكيميائي ينتج مواد جديدة تختلف في صفاتها عن المواد الأصلية."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "المادة التي تنتج عن تفاعل الحديد مع الأكسجين في الهواء الجوي هي:", "options": ["صدأ الحديد", "ملح الطعام", "ثاني أكسيد الكربون", "الكلور"], "answer": 0, "exp": "يتحد الحديد مع الأكسجين مكوناً صدأ الحديد."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "غاز سام لونه أصفر مخضر ويتفاعل مع الصوديوم بشدة هو:", "options": ["الكلور", "الأكسجين", "الصوديوم", "الكربون"], "answer": 0, "exp": "الكلور غاز سام لونه أصفر مخضر."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "المركب الذي ينتج عن تفاعل الصوديوم مع الكلور هو:", "options": ["ملح الطعام", "صدأ الحديد", "ثاني أكسيد الكربون", "الماء"], "answer": 0, "exp": "يتحد الصوديوم مع الكلور لتكوين كلوريد الصوديوم (ملح الطعام)."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "المواد التي تقع على يسار المعادلة الكيميائية (مثل C + O₂) تسمى:", "options": ["المواد المتفاعلة", "المواد الناتجة", "المواد الثانوية", "المخاليط"], "answer": 0, "exp": "المواد المتفاعلة تقع يسار السهم، والمواد الناتجة تقع يمينه."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "الغاز الذي ينتج عند إضافة محلول الخل إلى مسحوق الخبز هو:", "options": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيدروجين"], "answer": 0, "exp": "ينتج غاز ثاني أكسيد الكربون على شكل فقاقيع."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "ما دلالة التغير الكيميائي في تفاعل المبيض مع الملابس؟", "options": ["تغير اللون", "انصهار الجليد", "تغير الشكل فقط", "التبخر"], "answer": 0, "exp": "تغير لون الملابس دليل على حدوث تفاعل كيميائي."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "ما دلالة التغير الكيميائي في تفاعل قرص فوار مع الماء؟", "options": ["تصاعد غاز", "تغير الحجم فقط", "التجمد", "الترسيب"], "answer": 0, "exp": "تتصاعد فقاقيع الغاز عند تفاعل القرص الفوار مع الماء."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "ما دلالة التغير الكيميائي عند اشتعال شمعة؟", "options": ["انبعاث طاقة ضوئية وحرارية", "التبخر فقط", "تغير الكتلة للعدم", "الذوبان"], "answer": 0, "exp": "اشتعال الشمعة يصحبه انبعاث ضوء وحرارة."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "فسري: تتصاعد فقاقيع الغاز ويتكون راسب أبيض عند تفاعل الخل مع مسحوق الخبز.", "options": ["بسبب حدوث تفاعل كيميائي ينتج مواد جديدة", "لأنه تغير فيزيائي في الشكل", "بسبب تبخر الماء فقط", "لأن الخل يذيب الزجاج"], "answer": 0, "exp": "تصاعد الغاز وتكون الراسب من أدلة حدوث التفاعل الكيميائي."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "إذا تفاعلت 32 ذرة هيدروجين مع 16 ذرة أكسجين تفاعلاً تاماً، فكم جزيء ماء ينتج؟", "options": ["16 جزيء ماء", "32 جزيء ماء", "8 جزيئات ماء", "48 جزيء ماء"], "answer": 0, "exp": "كل جزيء ماء يحتاج ذرتي هيدروجين وذرة أكسجين واحدة، لذا ينتج 16 جزيئاً."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "ينص قانون حفظ الكتلة على أن:", "options": ["مجموع كتل المواد المتفاعلة يساوي مجموع كتل المواد الناتجة دائماً", "كتلة النواتج أكبر دائماً", "الكتلة تختفي بعد التفاعل", "الغازات لا كتلة لها"], "answer": 0, "exp": "الكتلة لا تفنى ولا تستحدث في التفاعلات الكيميائية العادية."}, {"type": "drag", "cat": "النباتات", "q": "صنفي أنواع الجذور التالية مع المثال المناسب لها:", "slots": [["جذور ليفية", "البصل"], ["جذور وتدية", "التين والزيتون"], ["جذور مستعرضة", "أشجار القرم"]]}, {"type": "drag", "cat": "النباتات", "q": "صنفي أشكال الأوراق التالية مع المثال المناسب لها:", "slots": [["بيضاوية", "اللوز"], ["قلبية", "التوت"], ["مفصصة", "العنب"]]}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "ما أقل عدد من الذرات يمكن أن يشكل مركباً؟", "options": ["اثنان", "ثلاثة", "أربعة", "ذرة واحدة"], "answer": 0, "exp": "يتكون المركب من اتحاد كيميائي بين عنصرين أو أكثر، لذا فإن أقل عدد هو ذرتان."}, {"type": "mc", "cat": "المركبات والتغيرات الكيميائية", "q": "لماذا تكتب كلمة (ثاني) في اسم مركب (ثاني أكسيد الكربون)؟", "options": ["لأنه يتكون من ذرتي أكسجين تتفاعل مع ذرة كربون", "لأنه يتكون من ذرتي كربون", "لأنه ينتج في التفاعل الثاني", "لأنه غاز سام"], "answer": 0, "exp": "كلمة (ثاني) تشير إلى وجود ذرتين من الأكسجين متحدتين مع ذرة واحدة من الكربون."}, {"type": "mc", "cat": "التجوية والتعرية والتربة", "q": "كيف تعمل الكثبان الرملية على حماية اليابسة؟", "options": ["حماية الأجزاء الداخلية من الأمواج والعواصف والرياح", "زيادة سرعة الرياح نحو اليابسة", "منع نمو النباتات الساحلية", "تحويل مياه البحر إلى عذبة"], "answer": 0, "exp": "تعمل الكثبان الرملية كحاجز طبيعي يحمي الأجزاء الداخلية من اليابسة من الأمواج والعواصف والرياح."}];
+const APP = document.getElementById("app");
+let deck = [], idx = 0, score = 0, streak = 0, correctCount = 0;
+let studentName = "", studentClass = "", mistakes = [];
+let selectedChip = null, locked = false;
+let soundOn = true, musicOn = false, musicTimer = null, audioCtx = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (C) audioCtx = new C();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function tone(freq, dur, type = "sine", vol = 0.12, delay = 0) {
+  if (!soundOn) return;
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  const t = ctx.currentTime + delay;
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g);
+  g.connect(ctx.destination);
+  o.start(t);
+  o.stop(t + dur);
+}
+
+function playSound(kind) {
+  if (kind === "tap") tone(640, 0.08, "sine", 0.08);
+  if (kind === "ok") [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.18, "triangle", 0.14, i * 0.08));
+  if (kind === "no") { tone(240, 0.2, "sawtooth", 0.1); tone(165, 0.28, "sawtooth", 0.1, 0.1); }
+  if (kind === "win") [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.25, "triangle", 0.15, i * 0.12));
+}
+
+function toggleMusic() {
+  musicOn = !musicOn;
+  clearInterval(musicTimer);
+  if (musicOn) {
+    const notes = [523, 587, 659, 784, 659, 784, 880, 784];
+    let k = 0;
+    musicTimer = setInterval(() => { tone(notes[k++ % notes.length], 0.22, "sine", 0.03); }, 420);
+  }
+  renderTopControls();
+}
+
+function renderTopControls() {
+  const el = document.getElementById("ctl");
+  if (!el) return;
+  el.innerHTML = `<button class="ic-btn" onclick="toggleMusic()">${musicOn ? "🎵" : "🔇"}</button>
+                  <button class="ic-btn" onclick="soundOn=!soundOn;renderTopControls()">${soundOn ? "🔊" : "🔈"}</button>`;
+}
+
+function intro() {
+  APP.innerHTML = `
+    <div class="card">
+      <h2 style="margin-top:0;color:#6d28d9;">أهلاً بكِ يا بطلة العلوم 🌟</h2>
+      <p>سجلي اسمكِ وصفكِ لتبدئي مراجعة شاملة وممتعة لجميع دروس الاختبار الثالث (عدد الأسئلة: ${BANK.length} سؤالاً).</p>
+      <div class="field">
+        <label>اسم الطالبة:</label>
+        <input id="stName" type="text" placeholder="اكتبي اسمكِ هنا...">
+      </div>
+      <div class="field">
+        <label>الصف:</label>
+        <select id="stClass">
+          <option>الخامس / 1</option>
+          <option>الخامس / 2</option>
+          <option>الخامس / 3</option>
+          <option>الخامس / 4</option>
+          <option>الخامس / 5</option>
+        </select>
+      </div>
+      <button class="btn" onclick="startGame()">ابدئي المراجعة التفاعلية 🚀</button>
+    </div>`;
+}
+
+function startGame() {
+  const nameVal = document.getElementById("stName").value.trim();
+  if (!nameVal) { alert("من فضلكِ اكتبي اسم الطالبة أولاً."); return; }
+  studentName = nameVal;
+  studentClass = document.getElementById("stClass").value;
+  deck = shuffle(BANK);
+  idx = 0; score = 0; streak = 0; correctCount = 0; mistakes = [];
+  ensureAudio();
+  playSound("tap");
+  showQuestion();
+}
+
+function showQuestion() {
+  locked = false;
+  selectedChip = null;
+  const q = deck[idx];
+  const pct = Math.round((idx / deck.length) * 100);
+  APP.innerHTML = `
+    <div class="top-bar">
+      <span>السؤال ${idx + 1} من ${deck.length}</span>
+      <span>⭐ ${score} ${streak > 1 ? "🔥" + streak : ""}</span>
+      <div class="controls" id="ctl"></div>
+    </div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="card">
+      <div class="badge">${q.cat}</div>
+      <div class="q-text">${q.q}</div>
+      <div id="area"></div>
+      <div class="fb" id="fb"></div>
+      <div id="nextWrap"></div>
+    </div>`;
+  renderTopControls();
+  if (q.type === "mc") renderMC(q);
+  else renderDrag(q);
+}
+
+function renderMC(q) {
+  const area = document.getElementById("area");
+  const items = shuffle(q.options.map((text, i) => ({ text, isCorrect: i === q.answer })));
+  items.forEach(item => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.textContent = item.text;
+    btn.onclick = () => {
+      if (locked) return;
+      locked = true;
+      Array.from(area.children).forEach((b, k) => {
+        if (items[k].isCorrect) b.classList.add("ok");
+      });
+      if (!item.isCorrect) btn.classList.add("no");
+      finishQuestion(item.isCorrect, q, q.options[q.answer]);
+    };
+    area.appendChild(btn);
+  });
+}
+
+function renderDrag(q) {
+  const area = document.getElementById("area");
+  area.innerHTML = `
+    <div class="hint">اسحبي البطاقة إلى الخانة المناسبة بإصبعكِ أو بالماوس (أو المسِي البطاقة ثم المسِي الخانة).</div>
+    <div class="pool" id="pool"></div>
+    <div class="slots" id="slots"></div>
+    <button class="btn" id="checkBtn" disabled>تحقق من الإجابة ✔</button>`;
+
+  const pool = document.getElementById("pool");
+  const slotsWrap = document.getElementById("slots");
+  const checkBtn = document.getElementById("checkBtn");
+
+  const chipsData = [];
+  q.slots.forEach((s, sIdx) => {
+    const slot = document.createElement("div");
+    slot.className = "slot";
+    slot.dataset.slotIdx = sIdx;
+    slot.innerHTML = `<div class="slot-label">${s[0]}</div><div class="dz"></div>`;
+    slot.onclick = (e) => {
+      if (locked || e.target.closest(".chip")) return;
+      if (selectedChip) {
+        moveChipToSlot(selectedChip, slot);
+        selectedChip.classList.remove("selected");
+        selectedChip = null;
+        updateCheckBtn();
+      }
+    };
+    slotsWrap.appendChild(slot);
+    chipsData.push(s[1]);
+  });
+
+  pool.onclick = (e) => {
+    if (locked || e.target.closest(".chip")) return;
+    if (selectedChip) {
+      pool.appendChild(selectedChip);
+      selectedChip.classList.remove("selected");
+      selectedChip = null;
+      playSound("tap");
+      updateCheckBtn();
+    }
+  };
+
+  function moveChipToSlot(chip, slot) {
+    const dz = slot.querySelector(".dz");
+    dz.appendChild(chip);
+    playSound("tap");
+  }
+
+  function updateCheckBtn() {
+    checkBtn.disabled = pool.children.length > 0;
+  }
+
+  shuffle(chipsData).forEach(text => {
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.textContent = text;
+    pool.appendChild(chip);
+
+    chip.addEventListener("pointerdown", (e) => {
+      if (locked) return;
+      e.preventDefault();
+      chip.setPointerCapture(e.pointerId);
+      const startX = e.clientX, startY = e.clientY;
+      let ghost = null, dragging = false;
+
+      const onMove = (ev) => {
+        if (!dragging && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 8) {
+          dragging = true;
+          ghost = chip.cloneNode(true);
+          ghost.className = "chip ghost";
+          document.body.appendChild(ghost);
+          chip.style.opacity = "0.25";
+        }
+        if (dragging && ghost) {
+          ghost.style.left = ev.clientX + "px";
+          ghost.style.top = ev.clientY + "px";
+          document.querySelectorAll(".slot, .pool").forEach(el => el.classList.remove("drag-over"));
+          const under = document.elementFromPoint(ev.clientX, ev.clientY);
+          const target = under && under.closest(".slot, .pool");
+          if (target) target.classList.add("drag-over");
+        }
+      };
+
+      const onUp = (ev) => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        document.querySelectorAll(".slot, .pool").forEach(el => el.classList.remove("drag-over"));
+        chip.style.opacity = "";
+        if (ghost) ghost.remove();
+
+        if (dragging) {
+          const under = document.elementFromPoint(ev.clientX, ev.clientY);
+          const slot = under && under.closest(".slot");
+          const poolTarget = under && under.closest("#pool");
+          if (slot) moveChipToSlot(chip, slot);
+          else if (poolTarget) { pool.appendChild(chip); playSound("tap"); }
+        } else {
+          if (chip.parentNode !== pool) {
+            pool.appendChild(chip);
+            playSound("tap");
+          } else {
+            if (selectedChip) selectedChip.classList.remove("selected");
+            selectedChip = selectedChip === chip ? null : chip;
+            if (selectedChip) selectedChip.classList.add("selected");
+            playSound("tap");
+          }
+        }
+        updateCheckBtn();
+      };
+
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    });
+  });
+
+  checkBtn.onclick = () => {
+    if (locked || pool.children.length > 0) return;
+    locked = true;
+    let allOk = true;
+    const slotEls = Array.from(slotsWrap.children);
+    slotEls.forEach((slotEl, i) => {
+      const expected = q.slots[i][1];
+      const placed = Array.from(slotEl.querySelectorAll(".chip")).map(c => c.textContent);
+      const ok = placed.length === 1 && placed[0] === expected;
+      slotEl.classList.add(ok ? "ok" : "no");
+      if (!ok) {
+        allOk = false;
+        const note = document.createElement("div");
+        note.className = "correct-note";
+        note.textContent = "الإجابة الصحيحة: " + expected;
+        slotEl.appendChild(note);
+      }
+    });
+    checkBtn.remove();
+    const summary = q.slots.map(s => s[0] + ": " + s[1]).join(" | ");
+    finishQuestion(allOk, q, summary);
+  };
+}
+
+function finishQuestion(isOk, q, correctText) {
+  const fb = document.getElementById("fb");
+  if (isOk) {
+    streak++; correctCount++;
+    const pts = 10 + Math.min(streak - 1, 5) * 2;
+    score += pts;
+    fb.style.color = "var(--ok)";
+    fb.textContent = `🎉 أحسنتِ! +${pts} نقطة — ${q.exp || ""}`;
+    playSound("ok");
+  } else {
+    streak = 0;
+    fb.style.color = "var(--no)";
+    fb.textContent = `❌ راجعي الإجابة الصحيحة: ${correctText}`;
+    mistakes.push({ q: q.q, correct: correctText });
+    playSound("no");
+  }
+  const wrap = document.getElementById("nextWrap");
+  wrap.innerHTML = `<button class="btn" onclick="nextQuestion()">${idx + 1 < deck.length ? "السؤال التالي ◀" : "عرض شهادة التقدير 🏆"}</button>`;
+}
+
+function nextQuestion() {
+  idx++;
+  if (idx < deck.length) showQuestion();
+  else finishGame();
+}
+
+function finishGame() {
+  clearInterval(musicTimer);
+  playSound("win");
+  const pct = Math.round((correctCount / deck.length) * 100);
+  const stars = pct >= 90 ? "⭐⭐⭐" : pct >= 70 ? "⭐⭐" : pct >= 50 ? "⭐" : "💪";
+  APP.innerHTML = `
+    <div class="card cert">
+      <div style="font-size:2.4rem;">${stars}</div>
+      <h2 style="color:#6d28d9;margin:6px 0;">شهادة تفوق وتميز</h2>
+      <p>تُمنح هذه الشهادة للطالبة المتميزة: <b>${studentName}</b> (${studentClass})</p>
+      <p>النتيجة: <b>${correctCount} من ${deck.length}</b> (${pct}%) — النقاط: <b>${score}</b></p>
+      <p style="color:#475569;">مدرسة شهركان الابتدائية للبنات | معلمة المادة: أ. إنعام الشاخوري</p>
+      <button class="btn" onclick="startGame()">إعادة اللعب بترتيب جديد 🔄</button>
+      <button class="btn btn-secondary" onclick="showErrors()">مراجعة أخطائي (${mistakes.length})</button>
+      <button class="btn" style="background:#0f766e;" onclick="window.print()">طباعة الشهادة 🖨️</button>
+    </div>`;
+}
+
+function showErrors() {
+  const list = mistakes.length
+    ? mistakes.map((m, i) => `<div class="err-item"><b>${i + 1}. ${m.q}</b><br><span style="color:#166534;font-weight:700;">الصحيح: ${m.correct}</span></div>`).join("")
+    : `<p style="color:#16a34a;font-weight:700;">ممتاز! لم ترتكبي أي أخطاء في هذه المحاولة 🌟</p>`;
+  APP.innerHTML = `
+    <div class="card">
+      <h2 style="color:#dc2626;margin-top:0;">مراجعة الأخطاء</h2>
+      ${list}
+      <button class="btn" onclick="finishGame()">العودة إلى الشهادة</button>
+    </div>`;
+}
+
+intro();
+</script>
+</body>
+</html>
